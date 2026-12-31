@@ -13,6 +13,7 @@ RUN yes | unminimize && DEBIAN_FRONTEND=noninteractive apt-get install -y \
 	dc \
 	default-jdk \
 	emacs \
+	file \
 	g++ \
 	gcc \
 	gdb \
@@ -53,9 +54,11 @@ RUN yes | unminimize && DEBIAN_FRONTEND=noninteractive apt-get install -y \
 	&& apt-get -y autoremove && apt-get -y clean \
 	&& rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g typescript ts-node tldr
+RUN npm install -g typescript ts-node
 
-RUN PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install subprocess32 gradescope-utils
+RUN PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install --upgrade "setuptools>=77.0.3"
+
+RUN PIP_BREAK_SYSTEM_PACKAGES=1 pip3 install subprocess32 gradescope-utils tldr
 
 ADD [".bashrc", "/root/"]
 

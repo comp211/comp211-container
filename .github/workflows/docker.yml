@@ -4,7 +4,9 @@ on:
   pull_request:
     branches: [master]
   push:
-    branches: [master]
+    branches:
+      - master
+      - migrate/github-actions
   workflow_dispatch:
 
 permissions:
